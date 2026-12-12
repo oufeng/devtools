@@ -8,8 +8,8 @@ DESTS=("$HOME/.codex/skills" "$HOME/.claude/skills")
 
 # 仓库表: dir|srcdirs(空格分隔; 每项是 skill 目录本身, 或包含多个 skill 的父目录; "."=repo 根)|mode(all|only|except)|名单(空格分隔)
 REPOS=(
-  # 砍 2026-09-20: mattpocock 改 only, 只留高频; grill-with-docs/improve-codebase-architecture 入口砍掉, domain-modeling 保留 (本 repo docs/agents/domain.md 引用)
-  "mattpocock|skills/engineering skills/productivity|only|grilling code-review diagnosing-bugs tdd research writing-for-agents wizard domain-modeling"
+  # 2026-12-12: 全量安装 engineering + productivity (27 个); in-progress 实验版不装
+  "mattpocock|skills/engineering skills/productivity|all|"
   # 砍 2026-09-20: office 四件套 + 视觉创作 7 个 + academy-guide (Claude 教程, Codex 无用)
   # 砍 2026-09-20 第二轮: claude-api / discernment-nudge 描述各超 1KB, 触发 codex 截断预警
   "anthropics/skills|skills|except|skill-creator docx pdf pptx xlsx canvas-design brand-guidelines theme-factory algorithmic-art slack-gif-creator web-artifacts-builder frontend-design academy-guide claude-api discernment-nudge"

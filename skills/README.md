@@ -1,6 +1,6 @@
 # 第三方 skills 安装与跟踪
 
-8 个上游仓库, 共 95 个 skill (mattpocock 25 + 新增 70), 全部 symlink 生效, 单一来源。
+8 个上游仓库, 共 97 个 skill (mattpocock 27 + 新增 70), 全部 symlink 生效, 单一来源。
 
 ## 结构
 
@@ -16,7 +16,7 @@ skills/
 
 | 目录 | 上游 | revision | 说明 |
 |---|---|---|---|
-| `mattpocock/` | mattpocock/skills | mattpocock-revision.txt | 方法论系 (grilling/tdd/research 等 25 个) |
+| `mattpocock/` | mattpocock/skills | mattpocock-revision.txt | 方法论系全套 (engineering 20 + productivity 7) |
 | `anthropics/skills/` | anthropics/skills | anthropics-skills-revision.txt | 官方 skill 库 18 个 (跳过 skill-creator, 与 Codex 内置冲突) |
 | `addyosmani/agent-skills/` | addyosmani/agent-skills | addyosmani-agent-skills-revision.txt | 17 个 (跳过 8 个与 mattpocock 重叠的方法论) |
 | `nextlevelbuilder/ui-ux-pro-max-skill/` | nextlevelbuilder/ui-ux-pro-max-skill | nextlevelbuilder-ui-ux-pro-max-skill-revision.txt | UI/UX 设计 7 个 |
