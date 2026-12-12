@@ -2,8 +2,8 @@
 # switch-model.sh — 本地 oMLX 模型服务管理
 #
 # 用法:
-#   ./switch-model.sh oq4e     # Qwen3.8-27B-oQ4e-mtp (OptiQ 4bit + MTP，快)
-#   ./switch-model.sh 8bit     # Qwen3.8-27B-8bit (8bit 高精度)
+#   ./switch-model.sh qwen4    # Qwen4-35B-A3B-oQ4e-mtp (MoE + MTP，默认主力)
+#   ./switch-model.sh oq4e     # Qwen3.8-27B-oQ4e-mtp (OptiQ 4bit + MTP，备用)
 #   ./switch-model.sh status   # 查看当前运行状态
 #   ./switch-model.sh list     # 列出服务已加载的模型
 #   ./switch-model.sh start|stop|restart
@@ -21,13 +21,13 @@ source "$SCRIPT_DIR/config.sh"
 
 log() { echo "[$(date '+%H:%M:%S')] $*"; }
 die() { log "错误: $*"; exit 1; }
-usage() { echo "用法: $0 {oq4e|8bit|status|list|start|stop|restart}"; exit 1; }
+usage() { echo "用法: $0 {oq4e|qwen4|status|list|start|stop|restart}"; exit 1; }
 
 # 别名 → model_id
 alias_to_model() {
   case "$1" in
     oq4e) echo "$MODEL_OQ4E" ;;
-    8bit) echo "$MODEL_8BIT" ;;
+    qwen4) echo "$MODEL_QWEN4" ;;
     *) return 1 ;;
   esac
 }
@@ -68,7 +68,7 @@ ensure_server() {
 
 switch_model() {
   local alias="$1" model_id
-  model_id=$(alias_to_model "$alias") || die "未知模型: $alias（可选: oq4e 8bit）"
+  model_id=$(alias_to_model "$alias") || die "未知模型: $alias（可选: oq4e qwen4）"
   ensure_server
 
   if ! omlx_model_ids | grep -qx "$model_id"; then
@@ -95,7 +95,7 @@ switch_model() {
 }
 
 case "${1:-}" in
-  oq4e|8bit) switch_model "$1" ;;
+  oq4e|qwen4) switch_model "$1" ;;
   status)    show_status ;;
   list)
     if omlx_up; then omlx_model_ids; else echo "oMLX 服务未运行"; fi

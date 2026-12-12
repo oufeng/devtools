@@ -18,10 +18,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/config.sh"
 
 # 模型别名与展示名
-MODEL_ALIASES=(oq4e 8bit)
+MODEL_ALIASES=(qwen4 oq4e)
 MODEL_LABELS=(
-  "oq4e — Qwen3.8-27B-oQ4e-mtp（OptiQ 4bit + MTP，日常编码主力）"
-  "8bit — Qwen3.8-27B-8bit（8bit 高精度 / 多模态）"
+  "qwen4 — Qwen4-35B-A3B-oQ4e-mtp（MoE + MTP，默认主力）"
+  "oq4e — Qwen3.8-27B-oQ4e-mtp（OptiQ 4bit + MTP，备用）"
 )
 
 pick_model() {
@@ -114,11 +114,11 @@ if [ $# -gt 0 ]; then
       tail -f "$OMLX_LOG"
       ;;
     model)
-      [ $# -ge 2 ] || { echo "用法: $0 model <oq4e|8bit>"; exit 1; }
+      [ $# -ge 2 ] || { echo "用法: $0 model <oq4e|qwen4>"; exit 1; }
       "$SCRIPT_DIR/switch-model.sh" "$2"
       ;;
     *)
-      echo "用法: $0 [start [oq4e|8bit] | stop | restart | status | log | model <别名>]"
+      echo "用法: $0 [start [oq4e|qwen4] | stop | restart | status | log | model <别名>]"
       exit 1
       ;;
   esac

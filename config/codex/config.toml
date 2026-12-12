@@ -1,6 +1,6 @@
 # ── 模型 ──────────────────────────────────
 model_provider = "omlx"
-model = "Qwen3.8-27B-oQ4e-mtp"
+model = "Qwen4-35B-A3B-oQ4e-mtp"
 model_catalog_json = "/Users/jeff/.codex/omlx-model-catalog.json"
 
 # ── 推理参数 ──────────────────────────────
@@ -14,7 +14,7 @@ model_catalog_json = "/Users/jeff/.codex/omlx-model-catalog.json"
 #model_auto_compact_token_limit_scope = "total"  # total | body_after_prefix；total 计整个上下文
 
 # ── 推理参数 ──────────────────────────────
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"    # Qwen4 支持 low/medium/high/xhigh；medium→high
 model_context_window = 65536      # 64K：4-bit KV(turboquant) 下峰值内存减半，更稳
 model_max_output_tokens = 8192
 disable_response_storage = true

@@ -28,8 +28,8 @@ bash mihomo-setup.sh "你的Clash订阅链接"
 ```bash
 omlx start                    # 启动多模型后台服务（端口 8000）
 ./switch-model.sh status      # 查看服务 + Codex 默认模型
-./switch-model.sh oq4e        # Codex 切到 Qwen3.8-27B-oQ4e-mtp（MTP 加速）
-./switch-model.sh 8bit        # Codex 切到 Qwen3.8-27B-8bit
+./switch-model.sh qwen4       # Codex 切到 Qwen4-35B-A3B-oQ4e-mtp（默认主力）
+./switch-model.sh oq4e        # Codex 切到 Qwen3.8-27B-oQ4e-mtp（备用）
 ```
 
 oMLX 是多模型服务：一个后台进程托管 `~/Developer/models` 下全部模型

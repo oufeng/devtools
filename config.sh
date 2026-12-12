@@ -19,7 +19,7 @@
 
 # 模型清单（别名 → 模型目录名 = omlx model_id）
 : "${MODEL_OQ4E:=Qwen3.8-27B-oQ4e-mtp}"
-: "${MODEL_8BIT:=Qwen3.8-27B-8bit}"
+: "${MODEL_QWEN4:=Qwen4-35B-A3B-oQ4e-mtp}"
 
 # Codex CLI 配置（switch-model.sh 会更新其中的 model 行）
 : "${CODEX_CONFIG:="$HOME/.codex/config.toml"}"

@@ -19,11 +19,11 @@ uv tool install huggingface_hub
 模型放在 `~/Developer/models/<模型名>/`，**子目录名就是 omlx 的 model_id**。
 
 ```bash
-# Qwen3.8-27B 8bit（约 27GB，高精度/多模态）
-caffeinate -i hf download mlx-community/Qwen3.8-27B-8bit \
-  --local-dir ~/Developer/models/Qwen3.8-27B-8bit
+# Qwen4-35B-A3B oQ4e + MTP（约 44GB，日常编码主力，MoE / 多模态 / 推理）
+caffeinate -i hf download mlx-community/Qwen4-35B-A3B-oQ4e-mtp \
+  --local-dir ~/Developer/models/mlx-community/Qwen4-35B-A3B-oQ4e-mtp
 
-# Qwen3.8-27B OptiQ 4bit + MTP（约 15GB，日常编码主力，MTP 投机解码）
+# Qwen3.8-27B OptiQ 4bit + MTP（约 16GB，备用，MTP 投机解码）
 caffeinate -i hf download <oQ4e-mtp 的 HF 仓库> \
   --local-dir ~/Developer/models/Qwen3.8-27B-oQ4e-mtp
 ```
@@ -49,7 +49,7 @@ omlx diagnose menubar    # 排查安装/运行问题
 
 ```bash
 omlx launch codex                 # Codex CLI
-omlx launch claude --model 8bit   # Claude Code（可配 opus/sonnet/haiku 三层）
+omlx launch claude --model Qwen4-35B-A3B-oQ4e-mtp   # Claude Code（可配 opus/sonnet/haiku 三层）
 omlx launch hermes                # Hermes agent
 omlx launch list                  # 看支持哪些工具
 ```
@@ -60,7 +60,7 @@ omlx launch list                  # 看支持哪些工具
 mkdir -p ~/.codex
 cat > ~/.codex/config.toml << 'TOMLEOF'
 model_provider = "omlx"
-model = "Qwen3.8-27B-oQ4e-mtp"
+model = "Qwen4-35B-A3B-oQ4e-mtp"
 model_context_window = 131072
 model_max_output_tokens = 32768
 disable_response_storage = true
@@ -77,7 +77,7 @@ TOMLEOF
 
 ```bash
 tail -f ~/.omlx/logs/server.log      # 实时日志（MTP 命中率、cache 等都在里面）
-./switch-model.sh oq4e|8bit          # 切换 Codex 默认模型
+./switch-model.sh oq4e|qwen4         # 切换 Codex 默认模型
 ./switch-model.sh list               # 服务已加载的模型
 omlx cluster                         # 分布式节点检查（多机场景）
 ```
